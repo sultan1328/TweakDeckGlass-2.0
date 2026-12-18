@@ -1,0 +1,13 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q TweakDeckGlassYamada.zip
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: cd TweakDeckGlass && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: TweakDeckGlassYamada, path: TweakDeckGlass/app/build/outputs/apk/debug/*.apk }
